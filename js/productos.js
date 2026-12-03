@@ -1,5 +1,5 @@
 
-const URL_API = "https://script.google.com/macros/s/AKfycbxQV2KTEO5nMzBrzwgLtJeetYjCed-4htSjVy-pmYCxa9cTCCo7OpWsGnaUOhfGWVBxBw/exec";
+const URL_API = "https://script.google.com/macros/s/AKfycbxCetvYkOHFWBXRdKRQS1Gk2Aur0kcq5xkjpPUQWQcQJbhKTFq118y_gJ-5OCML_RaR-Q/exec";
 const CLAVE_CARRITO = "importex-carrito";
 
 document.addEventListener("DOMContentLoaded", cargarProductos);
