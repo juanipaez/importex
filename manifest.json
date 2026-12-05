@@ -1,0 +1,23 @@
+
+{
+    "name": "Importex",
+    "short_name": "Importex",
+    "description": "Importex",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#212529",
+    "icons": [
+        {
+            "src": "img/iconos/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "img/iconos/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

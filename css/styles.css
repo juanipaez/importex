@@ -136,7 +136,7 @@ body {
 
     .producto-card {
         width: 100%;
-        min-height: 100dvh;
+        min-height: 70dvh;
         padding: 20px;
         margin: 0;
         border-radius: 0;
@@ -148,6 +148,7 @@ body {
         height: 50dvh;
         max-height: 400px;
         object-fit: contain;
+        margin-bottom: 5px;
     }
 
     .producto-card h3 {
