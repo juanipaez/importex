@@ -1,12 +1,14 @@
 
-const CACHE_NAME = "importex-v1";
+const CACHE_NAME = "importex";
 
 const ARCHIVOS = [
     "./",
     "./index.html",
     "./css/styles.css",
     "./js/productos.js",
-    "./manifest.json"
+    "./manifest.json",
+    "./assets/img/icon-192.png",
+    "./assets/img/icon-512.png"
 ];
 
 self.addEventListener("install", evento => {
@@ -16,7 +18,21 @@ self.addEventListener("install", evento => {
     );
 });
 
+self.addEventListener("activate", evento => {
+    evento.waitUntil(
+        caches.keys().then(nombres => {
+            return Promise.all(
+                nombres
+                    .filter(nombre => nombre !== CACHE_NAME)
+                    .map(nombre => caches.delete(nombre))
+            );
+        })
+    );
+});
+
 self.addEventListener("fetch", evento => {
+    if (evento.request.method !== "GET") return;
+
     evento.respondWith(
         caches.match(evento.request)
             .then(respuesta => {
