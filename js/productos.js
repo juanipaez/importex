@@ -38,9 +38,6 @@ async function cargarProductos() {
     }
 }
 
-
-// INDEX: DOS PRODUCTOS ALEATORIOS POR CATEGORÍA
-
 function mostrarProductosInicio(productos, contenedor) {
     contenedor.replaceChildren();
 
@@ -53,7 +50,7 @@ function mostrarProductosInicio(productos, contenedor) {
             p => p.categoria === categoria
         );
 
-        const seleccionados = mezclarArray(productosCategoria).slice(0, 5);
+        const seleccionados = mezclarArray(productosCategoria).slice(0, 9);
 
         const seccion = document.createElement("section");
         seccion.className = "seccion-categoria";
@@ -111,6 +108,9 @@ function crearCard(producto) {
     imagen.src = convertirUrlImagen(producto.imagen);
     imagen.alt = producto.producto;
     imagen.loading = "lazy";
+    imagen.addEventListener("click", () => {
+        abrirImagen(imagen.src, imagen.alt);
+    });
 
     const nombre = document.createElement("h3");
     nombre.textContent = producto.producto;
@@ -122,7 +122,7 @@ function crearCard(producto) {
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "btn-agregar-carrito";
-    boton.textContent = "Agregar al carrito";
+    boton.textContent = "AGREGAR AL CARRITO";
 
     boton.addEventListener("click", () => {
         agregarAlCarrito(producto);
@@ -133,8 +133,45 @@ function crearCard(producto) {
     return card;
 }
 
+function abrirImagen(src, alt) {
+    let visor = document.getElementById("visor-imagen");
 
-// AGREGAR AL CARRITO
+    if (!visor) {
+        visor = document.createElement("dialog");
+        visor.id = "visor-imagen";
+        visor.className = "visor-imagen";
+
+        const cerrar = document.createElement("button");
+        cerrar.className = "visor-cerrar";
+        cerrar.type = "button";
+        cerrar.textContent = "×";
+        cerrar.setAttribute("aria-label", "Cerrar imagen");
+
+        const imagenAmpliada = document.createElement("img");
+        imagenAmpliada.id = "imagen-ampliada";
+
+        visor.append(cerrar, imagenAmpliada);
+        document.body.appendChild(visor);
+
+        cerrar.addEventListener("click", () => {
+            visor.close();
+        });
+
+        visor.addEventListener("click", (e) => {
+            if (e.target === visor) {
+                visor.close();
+            }
+        });
+    }
+
+    const imagenAmpliada = document.getElementById("imagen-ampliada");
+
+    imagenAmpliada.src = src;
+    imagenAmpliada.alt = alt;
+
+    visor.showModal();
+    visor.querySelector(".visor-cerrar").blur();
+}
 
 function agregarAlCarrito(producto) {
     let carrito = JSON.parse(
