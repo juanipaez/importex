@@ -1,5 +1,3 @@
-
-const URL_API = "https://script.google.com/macros/s/AKfycbxCetvYkOHFWBXRdKRQS1Gk2Aur0kcq5xkjpPUQWQcQJbhKTFq118y_gJ-5OCML_RaR-Q/exec";
 const CLAVE_CARRITO = "importex-carrito";
 
 document.addEventListener("DOMContentLoaded", cargarProductos);
@@ -10,17 +8,7 @@ async function cargarProductos() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(URL_API);
-
-        if (!respuesta.ok) {
-            throw new Error("No se pudo obtener el catálogo");
-        }
-
-        const productos = await respuesta.json();
-
-        if (!Array.isArray(productos)) {
-            throw new Error("La API no devolvió un catálogo válido");
-        }
+        const productos = await obtenerCatalogo();
 
         const categoria = contenedor.dataset.categoria;
 

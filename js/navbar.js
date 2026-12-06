@@ -1,5 +1,3 @@
-const URL_API_NAVBAR = "https://script.google.com/macros/s/AKfycbxCetvYkOHFWBXRdKRQS1Gk2Aur0kcq5xkjpPUQWQcQJbhKTFq118y_gJ-5OCML_RaR-Q/exec";
-
 document.addEventListener("DOMContentLoaded", cargarNavbar);
 
 async function cargarNavbar() {
@@ -8,13 +6,7 @@ async function cargarNavbar() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(URL_API_NAVBAR);
-
-        if (!respuesta.ok) {
-            throw new Error("No se pudieron cargar las categorías");
-        }
-
-        const productos = await respuesta.json();
+        const productos = await obtenerCatalogo();
 
         const categorias = [...new Set(
             productos.map(p => p.categoria).filter(Boolean)
