@@ -166,7 +166,14 @@ function renderizarCarrito(carrito) {
         contenedor.appendChild(mensaje);
     }
 
-    document.getElementById("carrito-contador").textContent = cantidadTotal;
+    const contador = document.getElementById("carrito-contador");
+
+    contador.textContent = cantidadTotal;
+
+    contador.classList.remove("animar");
+    void contador.offsetWidth;
+    contador.classList.add("animar");
+
     document.getElementById("carrito-total").textContent = formatearPrecio(precioTotal);
 }
 

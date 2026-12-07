@@ -114,8 +114,16 @@
         boton.textContent = "AGREGAR AL CARRITO";
 
         boton.addEventListener("click", () => {
-            agregarAlCarrito(producto);
-        });
+        agregarAlCarrito(producto);
+
+        boton.textContent = "AGREGADO AL CARRITO";
+        boton.classList.add("agregado");
+
+        setTimeout(() => {
+            boton.textContent = "AGREGAR AL CARRITO";
+            boton.classList.remove("agregado");
+        }, 1000);
+    });
 
         card.append(imagen, nombre, precio, boton);
 
