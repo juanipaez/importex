@@ -60,34 +60,74 @@
     }
 
 
-    // PÁGINAS DE CATEGORÍAS: TODOS LOS PRODUCTOS
+function mostrarProductosCategoria(productos, categoria, contenedor) {
+    contenedor.replaceChildren();
 
-    function mostrarProductosCategoria(productos, categoria, contenedor) {
-        contenedor.replaceChildren();
+    const encontrados = productos.filter(
+        p => p.categoria?.toLowerCase() === categoria.toLowerCase()
+    );
 
-        const encontrados = productos.filter(
-            p => p.categoria?.toLowerCase() === categoria.toLowerCase()
-        );
-
-        const grilla = document.createElement("div");
-        grilla.className = "productos-grid";
-
-        encontrados.forEach(producto => {
-            grilla.appendChild(crearCard(producto));
-        });
-
-        if (encontrados.length === 0) {
-            const mensaje = document.createElement("p");
-            mensaje.textContent = "No hay productos disponibles en esta categoría.";
-            contenedor.appendChild(mensaje);
-            return;
-        }
-
-        contenedor.appendChild(grilla);
+    if (encontrados.length === 0) {
+        const mensaje = document.createElement("p");
+        mensaje.textContent = "No hay productos disponibles en esta categoría.";
+        contenedor.appendChild(mensaje);
+        return;
     }
 
+    const encabezado = document.createElement("div");
+    encabezado.className = "encabezado-categoria";
 
-    // CREAR CARD
+    const titulo = document.createElement("h2");
+    titulo.textContent = categoria;
+
+    const contenedorOrden = document.createElement("div");
+    contenedorOrden.className = "orden-productos";
+
+    const etiqueta = document.createElement("label");
+    etiqueta.textContent = "Ordenar por:";
+    etiqueta.setAttribute("for", "orden-precio");
+
+    const selector = document.createElement("select");
+    selector.id = "orden-precio";
+
+    selector.innerHTML = `
+        <option value="original">Predeterminado</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+    `;
+
+    contenedorOrden.append(etiqueta, selector);
+    encabezado.append(titulo, contenedorOrden);
+
+    const grilla = document.createElement("div");
+    grilla.className = "productos-grid";
+
+    function renderizar(lista) {
+        grilla.replaceChildren();
+
+        lista.forEach(producto => {
+            grilla.appendChild(crearCard(producto));
+        });
+    }
+
+    selector.addEventListener("change", () => {
+        const ordenados = [...encontrados];
+
+        if (selector.value === "menor") {
+            ordenados.sort((a, b) => Number(a.precio) - Number(b.precio));
+        }
+
+        if (selector.value === "mayor") {
+            ordenados.sort((a, b) => Number(b.precio) - Number(a.precio));
+        }
+
+        renderizar(ordenados);
+    });
+
+    renderizar(encontrados);
+
+    contenedor.append(encabezado, grilla);
+}
 
     function crearCard(producto) {
         const card = document.createElement("article");
