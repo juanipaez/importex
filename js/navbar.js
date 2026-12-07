@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", cargarNavbar);
 
 async function cargarNavbar() {
@@ -25,6 +24,23 @@ function generarNavbar(contenedor, categorias) {
     const navbar = document.createElement("nav");
     navbar.className = "navbar-importex";
 
+    const botonMenu = document.createElement("button");
+    botonMenu.type = "button";
+    botonMenu.className = "boton-menu-importex";
+    botonMenu.setAttribute("aria-label", "Abrir menú");
+    botonMenu.setAttribute("aria-expanded", "false");
+    botonMenu.setAttribute("aria-controls", "menu-categorias");
+
+    botonMenu.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+    `;
+
+    const menu = document.createElement("div");
+    menu.className = "menu-categorias-importex";
+    menu.id = "menu-categorias";
+
     const rutaCategoria = window.location.pathname.includes("/pages/")
         ? "categoria.html"
         : "pages/categoria.html";
@@ -36,8 +52,27 @@ function generarNavbar(contenedor, categorias) {
         enlace.textContent = categoria;
         enlace.className = "nav-link-importex";
 
-        navbar.appendChild(enlace);
+        enlace.addEventListener("click", () => {
+            menu.classList.remove("menu-abierto");
+            botonMenu.classList.remove("activo");
+            botonMenu.setAttribute("aria-expanded", "false");
+            botonMenu.setAttribute("aria-label", "Abrir menú");
+        });
+
+        menu.appendChild(enlace);
     });
 
+    botonMenu.addEventListener("click", () => {
+        const abierto = menu.classList.toggle("menu-abierto");
+
+        botonMenu.classList.toggle("activo", abierto);
+        botonMenu.setAttribute("aria-expanded", abierto);
+        botonMenu.setAttribute(
+            "aria-label",
+            abierto ? "Cerrar menú" : "Abrir menú"
+        );
+    });
+
+    navbar.append(botonMenu, menu);
     contenedor.appendChild(navbar);
 }

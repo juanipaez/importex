@@ -414,6 +414,100 @@ body.carrito-abierto {
     overflow: hidden;
 }
 
+.boton-menu-importex {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.boton-menu-importex span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    border-radius: 3px;
+    background-color: white;
+
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.boton-menu-importex.activo span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.boton-menu-importex.activo span:nth-child(2) {
+    opacity: 0;
+}
+
+.boton-menu-importex.activo span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.menu-categorias-importex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+@media (max-width: 767px) {
+
+    .navbar-importex {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .boton-menu-importex {
+        display: flex;
+        align-self: flex-end;
+    }
+
+    .boton-menu-importex:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .menu-categorias-importex {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+
+        transition: max-height 0.3s ease, visibility 0.3s ease;
+    }
+
+    .menu-categorias-importex.menu-abierto {
+        max-height: 70vh;
+        overflow-y: auto;
+        visibility: visible;
+    }
+
+    .nav-link-importex {
+        display: block;
+        width: 100%;
+        padding: 12px 10px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+}
+
 @media (hover: none) {
     .producto-card:hover,
     .producto-card:hover img,
