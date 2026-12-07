@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", cargarNavbar);
 
 async function cargarNavbar() {
@@ -24,17 +25,14 @@ function generarNavbar(contenedor, categorias) {
     const navbar = document.createElement("nav");
     navbar.className = "navbar-importex";
 
-    const inicio = document.createElement("a");
-    inicio.href = "index.html";
-    inicio.textContent = "INICIO";
-    inicio.className = "nav-link-importex";
-
-    navbar.appendChild(inicio);
+    const rutaCategoria = window.location.pathname.includes("/pages/")
+        ? "categoria.html"
+        : "pages/categoria.html";
 
     categorias.forEach(categoria => {
         const enlace = document.createElement("a");
 
-        enlace.href = `categoria.html?categoria=${encodeURIComponent(categoria)}`;
+        enlace.href = `${rutaCategoria}?categoria=${encodeURIComponent(categoria)}`;
         enlace.textContent = categoria;
         enlace.className = "nav-link-importex";
 
