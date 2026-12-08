@@ -13,6 +13,10 @@
             const parametros = new URLSearchParams(window.location.search);
             const categoria = parametros.get("categoria");
 
+            if (categoria) {
+                document.title = `Importex - ${categoria}`;
+            }
+
             if (contenedor.dataset.vista === "categoria" && categoria) {
                 mostrarProductosCategoria(productos, categoria, contenedor);
             } else {
@@ -27,37 +31,43 @@
         }
     }
 
-    function mostrarProductosInicio(productos, contenedor) {
-        contenedor.replaceChildren();
+    
+function mostrarProductosInicio(productos, contenedor) {
+    contenedor.replaceChildren();
 
-        const categorias = [...new Set(
-            productos.map(p => p.categoria).filter(Boolean)
-        )];
+    const categorias = [...new Set(
+        productos.map(p => p.categoria).filter(Boolean)
+    )];
 
-        categorias.forEach(categoria => {
-            const productosCategoria = productos.filter(
-                p => p.categoria === categoria
-            );
+    categorias.forEach(categoria => {
+        const productosCategoria = productos.filter(
+            p => p.categoria === categoria
+        );
 
-            const seleccionados = mezclarArray(productosCategoria).slice(0, 9);
+        const seleccionados = mezclarArray(productosCategoria).slice(0, 9);
 
-            const seccion = document.createElement("section");
-            seccion.className = "seccion-categoria";
+        const seccion = document.createElement("section");
+        seccion.className = "seccion-categoria";
 
-            const titulo = document.createElement("h2");
-            titulo.textContent = categoria;
+        const titulo = document.createElement("h2");
+        titulo.textContent = categoria;
 
-            const grilla = document.createElement("div");
-            grilla.className = "productos-grid";
+        const grilla = document.createElement("div");
+        grilla.className = "productos-grid";
 
-            seleccionados.forEach(producto => {
-                grilla.appendChild(crearCard(producto));
-            });
-
-            seccion.append(titulo, grilla);
-            contenedor.appendChild(seccion);
+        seleccionados.forEach(producto => {
+            grilla.appendChild(crearCard(producto));
         });
-    }
+
+        const enlace = document.createElement("a");
+        enlace.className = "ver-mas";
+        enlace.textContent = "\nVer más...";
+        enlace.href = `pages/categoria.html?categoria=${encodeURIComponent(categoria)}`;
+
+        seccion.append(titulo, grilla, enlace);
+        contenedor.appendChild(seccion);
+    });
+}
 
 
 function mostrarProductosCategoria(productos, categoria, contenedor) {

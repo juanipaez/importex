@@ -119,6 +119,12 @@ function renderizarCarrito(carrito) {
         imagen.src = convertirUrlImagen(producto.imagen);
         imagen.alt = producto.producto;
 
+        imagen.addEventListener("click", () => {
+            abrirImagen(imagen.src, imagen.alt);
+        });
+
+        imagen.style.cursor = "pointer";
+
         const informacion = document.createElement("div");
         informacion.className = "carrito-item-info";
 
