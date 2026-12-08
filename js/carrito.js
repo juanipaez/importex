@@ -1,4 +1,4 @@
-const WHATSAPP_IMPORTEX = "5493517660848";
+const WHATSAPP_IMPORTEX = "5493512787364";
 
 document.addEventListener("DOMContentLoaded", iniciarCarrito);
 
@@ -232,7 +232,7 @@ function realizarPedido() {
         return;
     }
 
-    let mensaje = "Hola! Quiero realizar el siguiente pedido:%0A%0A";
+    let mensaje = "¡Hola! Quiero realizar el siguiente pedido:%0A%0A";
 
     carrito.forEach(producto => {
 
@@ -249,13 +249,13 @@ function realizarPedido() {
     );
 
     mensaje += `TOTAL: ${formatearPrecio(total)}`;
+    mensaje += "%0A%0A¡Muchas gracias!";
 
     window.open(
         `https://wa.me/${WHATSAPP_IMPORTEX}?text=${encodeURIComponent(decodeURIComponent(mensaje))}`,
         "_blank"
     );
 }
-
 
 function formatearPrecio(precio) {
     return new Intl.NumberFormat("es-AR", {
@@ -264,7 +264,6 @@ function formatearPrecio(precio) {
         maximumFractionDigits: 0
     }).format(Number(precio));
 }
-
 
 function convertirUrlImagen(url) {
     if (!url) return "";

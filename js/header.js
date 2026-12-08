@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const header = document.createElement("header");
     header.className = "header-importex";
 
-    // BUSCADOR
     const buscador = document.createElement("div");
     buscador.className = "header-buscador";
 
@@ -45,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buscador.appendChild(input);
 
-    // LOGO
     const enlace = document.createElement("a");
 
     enlace.href = estaEnPages ? "../index.html" : "index.html";

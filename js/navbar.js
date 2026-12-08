@@ -45,6 +45,17 @@ function generarNavbar(contenedor, categorias) {
     menu.className = "menu-categorias-importex";
     menu.id = "menu-categorias";
 
+    const enlaceInicio = document.createElement("a");
+
+    enlaceInicio.href = window.location.pathname.includes("/pages/")
+        ? "../index.html"
+        : "index.html";
+
+    enlaceInicio.textContent = "Inicio";
+    enlaceInicio.className = "nav-link-importex";
+
+    menu.appendChild(enlaceInicio);
+
     const rutaCategoria = window.location.pathname.includes("/pages/")
         ? "categoria.html"
         : "pages/categoria.html";
@@ -55,6 +66,13 @@ function generarNavbar(contenedor, categorias) {
         enlace.href = `${rutaCategoria}?categoria=${encodeURIComponent(categoria)}`;
         enlace.textContent = categoria;
         enlace.className = "nav-link-importex";
+
+        const categoriaActual = new URLSearchParams(window.location.search)
+            .get("categoria");
+
+        if (categoriaActual === categoria) {
+            enlace.classList.add("categoria-activa");
+        }
 
         enlace.addEventListener("click", () => {
             menu.classList.remove("menu-abierto");

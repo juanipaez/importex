@@ -1,41 +1,56 @@
-    const CLAVE_CARRITO = "importex-carrito";
+const CLAVE_CARRITO = "importex-carrito";
 
-    document.addEventListener("DOMContentLoaded", cargarProductos);
+document.addEventListener("DOMContentLoaded", cargarProductos);
 
-    async function cargarProductos() {
-        const contenedor = document.getElementById("contenedor-productos");
+async function cargarProductos() {
+    const contenedor = document.getElementById("contenedor-productos");
 
-        if (!contenedor) return;
+    if (!contenedor) return;
 
-        try {
-            const productos = await obtenerCatalogo();
+    const pantallaCarga = document.createElement("div");
+    pantallaCarga.className = "pantalla-carga";
 
-            const parametros = new URLSearchParams(window.location.search);
-            const categoria = parametros.get("categoria");
+   pantallaCarga.innerHTML = `
+    <img src="assets/img/logo.png" alt="Importex">
+    <div class="spinner-importex"></div>
+    <p>Actualizando el catálogo...</p>
+    `;
 
-            if (categoria) {
-                document.title = `Importex - ${categoria}`;
-            }
+    document.body.appendChild(pantallaCarga);
 
-            if (contenedor.dataset.vista === "categoria" && categoria) {
-                document.title = `Importex - ${categoria}`;
-                mostrarProductosCategoria(productos, categoria, contenedor);
+    await new Promise(resolve => requestAnimationFrame(resolve));
 
-            } else if (contenedor.dataset.vista === "resultados") {
-                mostrarResultadosBusqueda(productos, contenedor);
+    try {
+        const productos = await obtenerCatalogo();
 
-            } else {
-                mostrarProductosInicio(productos, contenedor);
-            }
+        const parametros = new URLSearchParams(window.location.search);
+        const categoria = parametros.get("categoria");
 
-        } catch (error) {
-            console.error("Error al cargar productos:", error);
-
-            contenedor.textContent =
-                "No se pudieron cargar los productos. Intentá de nuevo más tarde.";
+        if (categoria) {
+            document.title = `Importex - ${categoria}`;
         }
-    }
 
+        if (contenedor.dataset.vista === "categoria" && categoria) {
+            document.title = `Importex - ${categoria}`;
+            mostrarProductosCategoria(productos, categoria, contenedor);
+
+        } else if (contenedor.dataset.vista === "resultados") {
+            mostrarResultadosBusqueda(productos, contenedor);
+
+        } else {
+            mostrarProductosInicio(productos, contenedor);
+        }
+
+    } catch (error) {
+        console.error("Error al cargar productos:", error);
+
+        contenedor.textContent =
+            "No se pudieron cargar los productos. Intentá de nuevo más tarde.";
+
+    } finally {
+        pantallaCarga.remove();
+    }
+}
     
 function mostrarProductosInicio(productos, contenedor) {
     contenedor.replaceChildren();
@@ -65,8 +80,8 @@ function mostrarProductosInicio(productos, contenedor) {
         });
 
         const enlace = document.createElement("a");
-        enlace.className = "ver-mas";
-        enlace.textContent = "\nVer más...";
+        enlace.className = "ver-todo";
+        enlace.textContent = `\nVer todo ${categoria}...`;
         enlace.href = `pages/categoria.html?categoria=${encodeURIComponent(categoria)}`;
 
         seccion.append(titulo, grilla, enlace);
@@ -175,7 +190,7 @@ function mostrarResultadosBusqueda(productos, contenedor) {
 
     document.title = busqueda.trim()
     ? `Importex - "${busqueda}"`
-    : "Importex - Resultados de búsqueda";
+    : "Importex - Resultados de la búsqueda";
 
     const titulo = document.createElement("h2");
     titulo.className = "titulo-resultados";
@@ -184,7 +199,7 @@ function mostrarResultadosBusqueda(productos, contenedor) {
     contador.className = "contador-resultados";
 
     if (!busqueda.trim()) {
-        titulo.textContent = "Resultados de búsqueda";
+        titulo.textContent = "Resultados de la búsqueda";
         contador.textContent = "";
 
         const mensaje = document.createElement("p");
