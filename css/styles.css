@@ -415,7 +415,7 @@ button:active:not(:disabled) {
 }
 
 .carrito-eliminar {
-    margin-top: 8px;
+    margin-top: 8px ;
     padding: 0;
     border: none;
     background: none;
@@ -575,9 +575,7 @@ body.carrito-abierto {
 
 .ver-mas:hover {
     color: #14677D;
-    text-decoration: underline;
 }
-
 
 .header-importex {
     width: 100%;
@@ -598,6 +596,61 @@ body.carrito-abierto {
 
 .header-logo:hover {
     transform: scale(1.05);
+}
+
+.header-importex {
+    position: relative;
+}
+
+.header-buscador {
+    position: absolute;
+    left: 25px;
+    width: 250px;
+}
+
+.header-buscador input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #C5C3C6;
+    border-radius: 5px;
+    background-color: #f8f8f8;
+    color: #333;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-buscador input:focus {
+    border-color: #4C5C68;
+    box-shadow: 0 0 5px rgba(76, 92, 104, 0.25);
+}
+
+.titulo-resultados {
+    margin-bottom: 10px;
+}
+
+.contador-resultados {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .header-importex {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header-buscador {
+    position: static;
+    width: 100%;
+    max-width: 350px;
+    order: 2;
+    }
+
+    .header-importex > a {
+        order: 1;
+    }
 }
 
 
@@ -692,10 +745,6 @@ body.carrito-abierto {
 
     body {
         padding: 0;
-    }
-
-    main.container-fluid {
-        padding: 15px 12px !important;
     }
 
     .seccion-categoria {

@@ -3,19 +3,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!contenedor) return;
 
+    const estaEnPages = window.location.pathname.includes("/pages/");
+
     const header = document.createElement("header");
     header.className = "header-importex";
 
+    // BUSCADOR
+    const buscador = document.createElement("div");
+    buscador.className = "header-buscador";
+
+    const input = document.createElement("input");
+    input.type = "search";
+    input.id = "search-input";
+    input.placeholder = "¿Qué estás buscando?";
+    input.setAttribute("aria-label", "Buscar productos");
+
+    const parametros = new URLSearchParams(window.location.search);
+
+    if (window.location.pathname.toLowerCase().includes("resultados.html")) {
+        input.value = parametros.get("buscar") || "";
+    }
+
+    input.addEventListener("keydown", evento => {
+        if (evento.key === "Enter") {
+            evento.preventDefault();
+
+            const busqueda = input.value.trim();
+
+            if (!busqueda) return;
+
+            const ruta = estaEnPages
+                ? "resultados.html"
+                : "pages/resultados.html";
+
+            const url = new URL(ruta, window.location.href);
+            url.searchParams.set("buscar", busqueda);
+
+            window.location.href = url.href;
+        }
+    });
+
+    buscador.appendChild(input);
+
+    // LOGO
     const enlace = document.createElement("a");
 
-    enlace.href = window.location.pathname.includes("/pages/")
-        ? "../index.html"
-        : "index.html";
-
+    enlace.href = estaEnPages ? "../index.html" : "index.html";
     enlace.setAttribute("aria-label", "Volver al inicio");
 
     const logo = document.createElement("img");
-    logo.src = window.location.pathname.includes("/pages/")
+
+    logo.src = estaEnPages
         ? "../assets/img/logo.png"
         : "assets/img/logo.png";
 
@@ -23,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logo.className = "header-logo";
 
     enlace.appendChild(logo);
-    header.appendChild(enlace);
+
+    header.append(buscador, enlace);
     contenedor.appendChild(header);
 });

@@ -18,7 +18,12 @@
             }
 
             if (contenedor.dataset.vista === "categoria" && categoria) {
+                document.title = `Importex - ${categoria}`;
                 mostrarProductosCategoria(productos, categoria, contenedor);
+
+            } else if (contenedor.dataset.vista === "resultados") {
+                mostrarResultadosBusqueda(productos, contenedor);
+
             } else {
                 mostrarProductosInicio(productos, contenedor);
             }
@@ -44,7 +49,7 @@ function mostrarProductosInicio(productos, contenedor) {
             p => p.categoria === categoria
         );
 
-        const seleccionados = mezclarArray(productosCategoria).slice(0, 9);
+        const seleccionados = mezclarArray(productosCategoria).slice(0, 6);
 
         const seccion = document.createElement("section");
         seccion.className = "seccion-categoria";
@@ -69,20 +74,12 @@ function mostrarProductosInicio(productos, contenedor) {
     });
 }
 
-
 function mostrarProductosCategoria(productos, categoria, contenedor) {
     contenedor.replaceChildren();
 
     const encontrados = productos.filter(
-        p => p.categoria?.toLowerCase() === categoria.toLowerCase()
+        producto => producto.categoria === categoria
     );
-
-    if (encontrados.length === 0) {
-        const mensaje = document.createElement("p");
-        mensaje.textContent = "No hay productos disponibles en esta categoría.";
-        contenedor.appendChild(mensaje);
-        return;
-    }
 
     const encabezado = document.createElement("div");
     encabezado.className = "encabezado-categoria";
@@ -134,9 +131,129 @@ function mostrarProductosCategoria(productos, categoria, contenedor) {
         renderizar(ordenados);
     });
 
+    if (encontrados.length === 0) {
+        const mensaje = document.createElement("p");
+        mensaje.textContent = "No hay productos disponibles en esta categoría.";
+
+        contenedor.append(titulo, mensaje);
+        return;
+    }
+
     renderizar(encontrados);
 
     contenedor.append(encabezado, grilla);
+}
+
+function normalizarTexto(texto) {
+    return String(texto || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+function buscarProductos(texto, productos) {
+    const busqueda = normalizarTexto(texto);
+
+    return productos.filter(producto => {
+        const campos = [
+            producto.producto,
+            producto.categoria
+        ];
+
+        return campos.some(campo =>
+            normalizarTexto(campo).includes(busqueda)
+        );
+    });
+}
+
+function mostrarResultadosBusqueda(productos, contenedor) {
+    contenedor.replaceChildren();
+
+    const parametros = new URLSearchParams(window.location.search);
+    const busqueda = parametros.get("buscar") || "";
+
+    document.title = busqueda.trim()
+    ? `Importex - "${busqueda}"`
+    : "Importex - Resultados de búsqueda";
+
+    const titulo = document.createElement("h2");
+    titulo.className = "titulo-resultados";
+
+    const contador = document.createElement("p");
+    contador.className = "contador-resultados";
+
+    if (!busqueda.trim()) {
+        titulo.textContent = "Resultados de búsqueda";
+        contador.textContent = "";
+
+        const mensaje = document.createElement("p");
+        mensaje.textContent = "Ingresá un término en el buscador para encontrar productos.";
+
+        contenedor.append(titulo, contador, mensaje);
+        return;
+    }
+
+    const encontrados = buscarProductos(busqueda, productos);
+
+    titulo.textContent = `Resultados para: "${busqueda}"`;
+    contador.textContent = `${encontrados.length} productos encontrados`;
+
+    if (encontrados.length === 0) {
+        const mensaje = document.createElement("p");
+        mensaje.textContent = "No se encontraron productos que coincidan con tu búsqueda.";
+
+        contenedor.append(titulo, contador, mensaje);
+        return;
+    }
+
+    const encabezado = document.createElement("div");
+    encabezado.className = "encabezado-categoria";
+
+    const contenedorOrden = document.createElement("div");
+    contenedorOrden.className = "orden-productos";
+
+    const etiqueta = document.createElement("label");
+    etiqueta.textContent = "Ordenar por:";
+    etiqueta.setAttribute("for", "orden-resultados");
+
+    const selector = document.createElement("select");
+    selector.id = "orden-resultados";
+    selector.innerHTML = `
+        <option value="original">Predeterminado</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+    `;
+
+    contenedorOrden.append(etiqueta, selector);
+    encabezado.append(titulo, contenedorOrden);
+
+    const grilla = document.createElement("div");
+    grilla.className = "productos-grid";
+
+    function renderizar(lista) {
+        grilla.replaceChildren();
+
+        lista.forEach(producto => {
+            grilla.appendChild(crearCard(producto));
+        });
+    }
+
+    selector.addEventListener("change", () => {
+        const ordenados = [...encontrados];
+
+        if (selector.value === "menor") {
+            ordenados.sort((a, b) => Number(a.precio) - Number(b.precio));
+        } else if (selector.value === "mayor") {
+            ordenados.sort((a, b) => Number(b.precio) - Number(a.precio));
+        }
+
+        renderizar(ordenados);
+    });
+
+    renderizar(encontrados);
+
+    contenedor.append(encabezado, contador, grilla);
 }
 
     function crearCard(producto) {
@@ -248,9 +365,6 @@ function mostrarProductosCategoria(productos, categoria, contenedor) {
             })
         );
     }
-
-
-    // FUNCIONES AUXILIARES
 
     function mezclarArray(array) {
         return [...array].sort(() => Math.random() - 0.5);
