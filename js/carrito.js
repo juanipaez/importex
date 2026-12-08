@@ -12,17 +12,41 @@ function iniciarCarrito() {
     botones.className = "botones-flotantes";
 
     botones.innerHTML = `
-    <button type="button" id="whatsapp-flotante" aria-label="Contactar por WhatsApp">
-        <img src="${rutaImagenes}whatsapp.png" alt="">
-    </button>
-
     <button type="button" id="abrir-carrito" aria-label="Abrir carrito">
         <img src="${rutaImagenes}cart.png" alt="">
         <span id="carrito-contador">0</span>
     </button>
+
+    <button type="button" id="whatsapp-flotante" aria-label="Contactar por WhatsApp">
+        <img src="${rutaImagenes}whatsapp.png" alt="">
+    </button>
     `;
 
     document.body.appendChild(botones);
+
+    document.querySelector("#abrir-carrito img").classList.add("destacar");
+
+    const esInicio = document.querySelector(
+        '#contenedor-productos[data-vista="inicio"]'
+    );
+
+    const claveAnimacion = "importex-carrito-destacado";
+
+    if (esInicio && !localStorage.getItem(claveAnimacion)) {
+
+        const carritoImagen = document.querySelector("#abrir-carrito img");
+
+        setTimeout(() => {
+            carritoImagen.classList.add("destacar");
+
+            carritoImagen.addEventListener("animationend", () => {
+                carritoImagen.classList.remove("destacar");
+            }, { once: true });
+
+        }, 800);
+
+        localStorage.setItem(claveAnimacion, "true");
+    }
 
     const fondo = document.createElement("div");
     fondo.id = "carrito-fondo";
@@ -45,7 +69,7 @@ function iniciarCarrito() {
                 </div>
 
                 <button type="button" id="realizar-pedido">
-                    REALIZAR PEDIDO
+                    REALIZAR MI PEDIDO
                 </button>
             </div>
 

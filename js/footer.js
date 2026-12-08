@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     footer.innerHTML = `
         <p class="footer-marca">IMPORTEX</p>
-        <p>© ${new Date().getFullYear()} Importex. Todos los derechos reservados.</p>
+        <p>Importex - Productos importados. ${new Date().getFullYear()}</p>
     `;
 
     contenedor.appendChild(footer);

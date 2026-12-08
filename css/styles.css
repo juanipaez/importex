@@ -5,7 +5,8 @@
 body {
     margin: 0;
     padding: 0;
-    font-family: "Karla", sans-serif;
+    font-family: "Work Sans", sans-serif;
+    font-optical-sizing: auto;
     font-style: normal;
     background-color: #bdbdbd;
     color: #333;
@@ -92,9 +93,10 @@ button:active:not(:disabled) {
     padding: 10px;
     border: none;
     border-radius: 5px;
-    background-color: #333;
+    background-color: #9d9065;
     color: white;
     font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
     margin-top: 10px;
 
@@ -102,7 +104,7 @@ button:active:not(:disabled) {
 }
 
 .btn-agregar-carrito:hover {
-    background-color: #555;
+    background-color: #1a4621;
 }
 
 .btn-agregar-carrito.agregado {
@@ -192,7 +194,7 @@ button:active:not(:disabled) {
     width: 100%;
     padding: 15px 25px;
 
-    background-color: #212529;
+    background-color: #48744C;
 
     flex: 0 0 auto;
     text-align: center;
@@ -208,12 +210,13 @@ button:active:not(:disabled) {
     white-space: nowrap;
     flex: 0 0 auto;
 
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-link-importex:hover {
     color: #ffffff;
-    background-color: #495057;
+    background-color: #1a4621;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
 }
 
 .nav-link-importex.categoria-activa {
@@ -288,7 +291,13 @@ button:active:not(:disabled) {
 }
 
 #abrir-carrito {
-    background-color: #212529;
+    background-color: #48744C;
+    transition: background-color 0.25s ease, transform 0.2s ease,
+                box-shadow 0.25s ease;
+}
+
+#abrir-carrito:hover {
+    background-color: #1a4621;
 }
 
 #carrito-contador {
@@ -451,7 +460,7 @@ button:active:not(:disabled) {
     padding: 13px;
     border: none;
     border-radius: 5px;
-    background-color: #25D366;
+    background-color: #48744C;
     color: white;
     font-weight: bold;
     cursor: pointer;
@@ -593,7 +602,7 @@ body.carrito-abierto {
 
 .header-logo {
     display: block;
-    width: 200px;
+    width: 170px;
     max-width: 80vw;
     height: auto;
     transition: transform 0.25s ease;
@@ -639,7 +648,6 @@ body.carrito-abierto {
     margin-bottom: 25px;
     color: #666;
 }
-
 
 .pantalla-carga {
     position: fixed;
@@ -687,6 +695,24 @@ body.carrito-abierto {
     to {
         transform: rotate(360deg);
     }
+}
+
+.boton-tema {
+    position: absolute;
+    right: 25px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 8px;
+    transition: transform 0.2s;
+}
+
+.boton-tema:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: scale(1.1);
 }
 
 @media (max-width: 600px) {

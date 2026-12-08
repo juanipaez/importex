@@ -60,6 +60,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     enlace.appendChild(logo);
 
-    header.append(buscador, enlace);
+    const botonTema = document.createElement("button");
+
+    botonTema.id = "cambiar-tema";
+    botonTema.type = "button";
+    botonTema.className = "boton-tema";
+    botonTema.setAttribute("aria-label", "Cambiar tema");
+
+    botonTema.textContent = "🌙";
+
+    header.append(buscador, enlace, botonTema);
     contenedor.appendChild(header);
 });

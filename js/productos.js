@@ -11,7 +11,7 @@ async function cargarProductos() {
     pantallaCarga.className = "pantalla-carga";
 
    pantallaCarga.innerHTML = `
-    <img src="assets/img/logo.png" alt="Importex">
+    <img src="../assets/img/logo.png" alt="Importex">
     <div class="spinner-importex"></div>
     <p>Actualizando el catálogo...</p>
     `;
