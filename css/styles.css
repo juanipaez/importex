@@ -705,19 +705,16 @@ body.carrito-abierto {
     }
 
     .menu-categorias-importex.menu-abierto {
-    height: auto;
-    min-height: 0;
+        height: auto;
+        max-height: 65dvh;
+        min-height: 0;
 
-    max-height: calc(100vh - 70px);
-    max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
 
-    overflow-y: auto;
-    overflow-x: hidden;
-    visibility: visible;
-
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    touch-action: pan-y;
+        visibility: visible;
     }
 
     .nav-link-importex {

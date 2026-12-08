@@ -12,6 +12,8 @@ async function cargarNavbar() {
             productos.map(p => p.categoria).filter(Boolean)
         )];
 
+        console.log("Cantidad de categorías:", categorias.length);
+
         generarNavbar(contenedor, categorias);
 
     } catch (error) {
