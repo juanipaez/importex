@@ -12,7 +12,9 @@ async function cargarNavbar() {
             productos.map(p => p.categoria).filter(Boolean)
         )];
 
-        console.log("Cantidad de categorías:", categorias.length);
+        console.log("Total:", categorias.length);
+        console.log("Primeras categorías:", categorias.slice(0, 16));
+        console.log("Últimas categorías:", categorias.slice(-27));
 
         generarNavbar(contenedor, categorias);
 
@@ -67,6 +69,10 @@ function generarNavbar(contenedor, categorias) {
     botonMenu.addEventListener("click", () => {
         const abierto = menu.classList.toggle("menu-abierto");
 
+        if (abierto) {
+            menu.scrollTop = 0;
+        }
+
         botonMenu.classList.toggle("activo", abierto);
         botonMenu.setAttribute("aria-expanded", abierto);
         botonMenu.setAttribute(
@@ -76,5 +82,9 @@ function generarNavbar(contenedor, categorias) {
     });
 
     navbar.append(botonMenu, menu);
+
+    console.log("Categorías insertadas en el menú:", menu.children.length);
+    console.log("Nombres insertados:", [...menu.children].map(enlace => enlace.textContent));
+
     contenedor.appendChild(navbar);
 }
