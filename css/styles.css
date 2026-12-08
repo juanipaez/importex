@@ -602,10 +602,12 @@ body.carrito-abierto {
 
 .header-logo {
     display: block;
-    width: 170px;
     max-width: 80vw;
-    height: auto;
     transition: transform 0.25s ease;
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 .header-logo:hover {
@@ -677,9 +679,13 @@ body.carrito-abierto {
 }
 
 .pantalla-carga img {
-    width: 250px;
-    height: auto;
+    width: 170px;
+    height: 170px;
     object-fit: contain;
+    border-radius: 50%;
+
+    width: 250px;
+    height: 250px;
 }
 
 .spinner-importex {
@@ -983,4 +989,62 @@ body.carrito-abierto {
         text-align: center;
         border-top: 1px solid rgba(255,255,255,0.12);
     }
+}
+
+
+:root[data-tema="oscuro"] body {
+    background-color: #202529;
+    color: #e5e9ec;
+}
+
+:root[data-tema="oscuro"] .header-importex,
+:root[data-tema="oscuro"] .producto-card,
+:root[data-tema="oscuro"] .carrito-panel,
+:root[data-tema="oscuro"] .carrito-pie,
+:root[data-tema="oscuro"] .dialogo-info {
+    background-color: #30383e;
+    color: #e5e9ec;
+}
+
+:root[data-tema="oscuro"] .header-buscador input,
+:root[data-tema="oscuro"] .orden-productos select {
+    background-color: #30383e;
+    color: #e5e9ec;
+    border-color: #46515a;
+}
+
+:root[data-tema="oscuro"] .producto-card h3,
+:root[data-tema="oscuro"] .producto-card p,
+:root[data-tema="oscuro"] .carrito-encabezado h2,
+:root[data-tema="oscuro"] .carrito-producto-info h3,
+:root[data-tema="oscuro"] .carrito-producto-info p,
+:root[data-tema="oscuro"] .carrito-total,
+:root[data-tema="oscuro"] .encabezado-categoria {
+    color: #e5e9ec;
+}
+
+:root[data-tema="oscuro"] .carrito-cerrar,
+:root[data-tema="oscuro"] .carrito-producto-acciones button {
+    background-color: #3b454d;
+    color: #e5e9ec;
+    border-color: #46515a;
+}
+
+:root[data-tema="oscuro"] .carrito-encabezado,
+:root[data-tema="oscuro"] .carrito-producto,
+:root[data-tema="oscuro"] .carrito-pie {
+    border-color: #46515a;
+}
+
+:root[data-tema="oscuro"] .pantalla-carga {
+    background-color: #202529;
+    color: #e5e9ec;
+}
+
+:root[data-tema="oscuro"] .ver-todo {
+    color: #e5e9ec;
+}
+
+:root[data-tema="oscuro"] .ver-todo:hover {
+    color: #48744C;
 }
