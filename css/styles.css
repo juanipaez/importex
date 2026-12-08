@@ -1006,11 +1006,19 @@ body.carrito-abierto {
     color: #e5e9ec;
 }
 
-:root[data-tema="oscuro"] .header-buscador input,
-:root[data-tema="oscuro"] .orden-productos select {
+:root[data-tema="oscuro"] .header-buscador input {
     background-color: #30383e;
     color: #e5e9ec;
     border-color: #46515a;
+}
+
+:root[data-tema="oscuro"] .header-buscador input::placeholder {
+    color: #b9c4cc;
+}
+
+:root[data-tema="oscuro"] .header-buscador input:focus {
+    border-color: #35a6c4;
+    box-shadow: 0 0 5px rgba(53, 166, 196, 0.3);
 }
 
 :root[data-tema="oscuro"] .producto-card h3,
@@ -1023,11 +1031,14 @@ body.carrito-abierto {
     color: #e5e9ec;
 }
 
-:root[data-tema="oscuro"] .carrito-cerrar,
-:root[data-tema="oscuro"] .carrito-producto-acciones button {
+:root[data-tema="oscuro"] .carrito-cerrar {
     background-color: #3b454d;
     color: #e5e9ec;
-    border-color: #46515a;
+    border: 1px solid #46515a;
+}
+
+:root[data-tema="oscuro"] .carrito-cerrar:hover {
+    background-color: #46515a;
 }
 
 :root[data-tema="oscuro"] .carrito-encabezado,
@@ -1047,4 +1058,50 @@ body.carrito-abierto {
 
 :root[data-tema="oscuro"] .ver-todo:hover {
     color: #48744C;
+}
+
+:root[data-tema="oscuro"] .carrito-eliminar {
+    background-color: #30383e;
+    color: #ff8585;
+    border-color: #46515a;
+}
+
+:root[data-tema="oscuro"] .carrito-vacio {
+    color: #b9c4cc;
+}
+
+:root[data-tema="oscuro"] .carrito-producto-acciones button {
+    background-color: #3b454d;
+    color: #e5e9ec;
+    border: 1px solid #46515a;
+}
+
+:root[data-tema="oscuro"] .carrito-controles button {
+    background-color: #3b454d;
+    color: #e5e9ec;
+    border: 1px solid #46515a;
+}
+
+:root[data-tema="oscuro"] .carrito-controles button:hover {
+    background-color: #46515a;
+    color: #ffffff;
+}
+
+:root[data-tema="oscuro"] .carrito-eliminar {
+    background-color: #30383e;
+    color: #ff8585; 
+}
+
+:root[data-tema="oscuro"] .carrito-eliminar:hover {
+    background-color: #46515a;
+    color: #ffaaaa;
+}
+
+:root[data-tema="oscuro"] #cerrar-carrito {
+    color: #e5e9ec;
+    cursor: pointer;
+}
+
+:root[data-tema="oscuro"] #cerrar-carrito:hover {
+    background-color: #46515a;
 }
