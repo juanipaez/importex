@@ -49,9 +49,7 @@
             <script>
                 if ("serviceWorker" in navigator) {
                     window.addEventListener("load", () => {
-                        navigator.serviceWorker.register("../service-worker.js")
-                            .then(registro => console.log("PWA registrada:", registro.scope))
-                            .catch(error => console.error("Error PWA:", error));
+                        navigator.serviceWorker.register("../service-worker.js");
                     });
                 }
             </script>

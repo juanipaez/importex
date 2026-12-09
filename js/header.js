@@ -60,15 +60,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
     enlace.appendChild(logo);
 
+    const acciones = document.createElement("div");
+    acciones.className = "header-acciones";
+
+    const sesionGuardada = sessionStorage.getItem("importex-sesion");
+
+    if (sesionGuardada) {
+
+        let usuario = {};
+
+        try {
+            usuario = JSON.parse(sesionGuardada);
+        } catch (error) {
+            console.error("Error al leer los datos de sesión:", error);
+        }
+
+        if (typeof usuario !== "object" || usuario === null) {
+            usuario = {};
+        }
+
+        const saludo = document.createElement("span");
+        saludo.className = "header-saludo";
+        saludo.textContent = usuario.nombre
+            ? `Hola, ${usuario.nombre}`
+            : "Mi cuenta";
+
+        const botonCerrar = document.createElement("button");
+        botonCerrar.type = "button";
+        botonCerrar.className = "header-boton";
+        botonCerrar.textContent = "Cerrar sesión";
+
+        botonCerrar.addEventListener("click", () => {
+        sessionStorage.removeItem("importex-sesion");
+        sessionStorage.removeItem("importex-carrito");
+
+        window.location.href = estaEnPages
+            ? "login.html"
+            : "pages/login.html";
+        });
+
+        acciones.append(saludo, botonCerrar);
+
+    } else {
+
+        const enlaceLogin = document.createElement("a");
+        enlaceLogin.className = "header-boton";
+        enlaceLogin.textContent = "Iniciar sesión";
+        enlaceLogin.href = estaEnPages
+            ? "login.html"
+            : "pages/login.html";
+
+        const enlaceRegistro = document.createElement("a");
+        enlaceRegistro.className = "header-boton";
+        enlaceRegistro.textContent = "Registrarse";
+        enlaceRegistro.href = estaEnPages
+            ? "registro.html"
+            : "pages/registro.html";
+
+        acciones.append(enlaceLogin, enlaceRegistro);
+    }
+
     const botonTema = document.createElement("button");
 
     botonTema.id = "cambiar-tema";
     botonTema.type = "button";
     botonTema.className = "boton-tema";
     botonTema.setAttribute("aria-label", "Cambiar tema");
-
     botonTema.textContent = "🌙";
 
-    header.append(buscador, enlace, botonTema);
+    header.append(buscador, enlace, acciones, botonTema);
     contenedor.appendChild(header);
 });

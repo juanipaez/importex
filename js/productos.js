@@ -81,7 +81,7 @@ function mostrarProductosInicio(productos, contenedor) {
 
         const enlace = document.createElement("a");
         enlace.className = "ver-todo";
-        enlace.textContent = `\nVer todo ${categoria}...`;
+        enlace.textContent = `Ver todo ${categoria}...`;
         enlace.href = `pages/categoria.html?categoria=${encodeURIComponent(categoria)}`;
 
         seccion.append(titulo, grilla, enlace);
@@ -296,16 +296,20 @@ function mostrarResultadosBusqueda(productos, contenedor) {
         boton.textContent = "AGREGAR AL CARRITO";
 
         boton.addEventListener("click", () => {
-        agregarAlCarrito(producto);
 
-        boton.textContent = "AGREGADO AL CARRITO";
-        boton.classList.add("agregado");
+            const agregado = agregarAlCarrito(producto);
 
-        setTimeout(() => {
-            boton.textContent = "AGREGAR AL CARRITO";
-            boton.classList.remove("agregado");
-        }, 1000);
-    });
+            if (!agregado) return;
+
+            boton.textContent = "AGREGADO AL CARRITO";
+            boton.classList.add("agregado");
+
+            setTimeout(() => {
+                boton.textContent = "AGREGAR AL CARRITO";
+                boton.classList.remove("agregado");
+            }, 1000);
+
+        });
 
         card.append(imagen, nombre, precio, boton);
 
@@ -353,8 +357,23 @@ function mostrarResultadosBusqueda(productos, contenedor) {
     }
 
     function agregarAlCarrito(producto) {
+
+        const sesion = sessionStorage.getItem("importex-sesion");
+
+        if (!sesion) {
+            alert("Para agregar productos al carrito, primero tenés que iniciar sesión.");
+
+            const estaEnPages = window.location.pathname.includes("/pages/");
+
+            window.location.href = estaEnPages
+                ? "login.html"
+                : "pages/login.html";
+
+            return false;
+        }
+
         let carrito = JSON.parse(
-            localStorage.getItem(CLAVE_CARRITO) || "[]"
+            sessionStorage.getItem(CLAVE_CARRITO) || "[]"
         );
 
         const existente = carrito.find(p => p.id === producto.id);
@@ -372,13 +391,15 @@ function mostrarResultadosBusqueda(productos, contenedor) {
             });
         }
 
-        localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        sessionStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 
         document.dispatchEvent(
             new CustomEvent("importex:carrito-actualizado", {
                 detail: carrito
             })
         );
+
+        return true;
     }
 
     function mezclarArray(array) {
