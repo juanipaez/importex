@@ -360,6 +360,8 @@ function mostrarResultadosBusqueda(productos, contenedor) {
 
         const sesion = sessionStorage.getItem("importex-sesion");
 
+        // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
+
         if (!sesion) {
             alert("Para agregar productos al carrito, primero tenés que iniciar sesión.");
 
@@ -371,6 +373,8 @@ function mostrarResultadosBusqueda(productos, contenedor) {
 
             return false;
         }
+
+        // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
 
         let carrito = JSON.parse(
             sessionStorage.getItem(CLAVE_CARRITO) || "[]"

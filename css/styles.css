@@ -530,8 +530,8 @@ body.carrito-abierto {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 30px;
+    margin-bottom: 30px;
 }
 
 .encabezado-categoria h2 {
@@ -697,7 +697,7 @@ body.carrito-abierto {
     width: 42px;
     height: 42px;
     border: 4px solid rgba(255, 255, 255, 0.2);
-    border-top-color: #1985A1;
+    border-top-color: #48744C;
     border-radius: 50%;
     animation: girar-importex 0.8s linear infinite;
 }
@@ -733,6 +733,7 @@ body.carrito-abierto {
     align-items: center;
     justify-content: center;
     gap: 12px;
+    max-width: 35%;
 }
 
 .header-boton {
@@ -794,18 +795,28 @@ body.carrito-abierto {
 @media (max-width: 600px) {
     .header-importex {
         flex-direction: column;
+        align-items: center;
         gap: 15px;
     }
 
     .header-buscador {
-    position: static;
-    width: 100%;
-    max-width: 350px;
-    order: 2;
+        position: static;
+        order: 2;
+        width: 100%;
+        max-width: 350px;
     }
 
     .header-importex > a {
         order: 1;
+    }
+
+    .header-acciones {
+        position: static;
+        order: 3;
+        width: 100%;
+        max-width: none;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }
 
@@ -814,7 +825,8 @@ body.carrito-abierto {
     .encabezado-categoria {
         align-items: flex-start;
         flex-direction: column;
-        gap: 10px;
+        gap: 30px;
+        margin-bottom: 30px;
     }
 
     .orden-productos {
@@ -877,6 +889,11 @@ body.carrito-abierto {
         text-align: center;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
+
+    .nav-link-importex:hover {
+        background-color: #48744C;
+    }
+
 }
 
 @media (hover: none) {
@@ -1122,7 +1139,9 @@ body.carrito-abierto {
     color: #e5e9ec;
 }
 
-:root[data-tema="oscuro"] .ver-todo {
+:root[data-tema="oscuro"] .ver-todo,
+:root[data-tema="oscuro"] .titulo-resultados,
+:root[data-tema="oscuro"] .contador-resultados {
     color: #e5e9ec;
 }
 

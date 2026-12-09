@@ -101,7 +101,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         acciones.append(saludo, botonCerrar);
 
-    } else {
+    }
+    
+    // CREACIÓN DE BOTONES DE INICIAR SESIÓN Y REGISTRARSE
+
+    else {
 
         const enlaceLogin = document.createElement("a");
         enlaceLogin.className = "header-boton";
@@ -119,6 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         acciones.append(enlaceLogin, enlaceRegistro);
     }
+
+    // CREACIÓN DE BOTONES DE INICIAR SESIÓN Y REGISTRARSE
 
     const botonTema = document.createElement("button");
 
