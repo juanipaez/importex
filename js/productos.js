@@ -358,7 +358,7 @@ function mostrarResultadosBusqueda(productos, contenedor) {
 
     function agregarAlCarrito(producto) {
 
-        const sesion = sessionStorage.getItem("importex-sesion");
+        const sesion = localStorage.getItem("importex-sesion");
 
         // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
 
@@ -377,7 +377,7 @@ function mostrarResultadosBusqueda(productos, contenedor) {
         // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
 
         let carrito = JSON.parse(
-            sessionStorage.getItem(CLAVE_CARRITO) || "[]"
+            localStorage.getItem(CLAVE_CARRITO) || "[]"
         );
 
         const existente = carrito.find(p => p.id === producto.id);
@@ -395,7 +395,7 @@ function mostrarResultadosBusqueda(productos, contenedor) {
             });
         }
 
-        sessionStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+        localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 
         document.dispatchEvent(
             new CustomEvent("importex:carrito-actualizado", {
