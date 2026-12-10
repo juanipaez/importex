@@ -104,11 +104,11 @@ function iniciarCarrito() {
 }
 
 function obtenerCarrito() {
-    return JSON.parse(sessionStorage.getItem(CLAVE_CARRITO) || "[]");
+    return JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "[]");
 }
 
 function guardarCarrito(carrito) {
-    sessionStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 
     document.dispatchEvent(
         new CustomEvent("importex:carrito-actualizado", {
