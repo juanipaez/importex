@@ -362,17 +362,17 @@ function mostrarResultadosBusqueda(productos, contenedor) {
 
         // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
 
-        if (!sesion) {
-            alert("Para agregar productos al carrito, primero tenés que iniciar sesión.");
+        // if (!sesion) {
+        //     alert("Para agregar productos al carrito, primero tenés que iniciar sesión.");
 
-            const estaEnPages = window.location.pathname.includes("/pages/");
+        //     const estaEnPages = window.location.pathname.includes("/pages/");
 
-            window.location.href = estaEnPages
-                ? "login.html"
-                : "pages/login.html";
+        //     window.location.href = estaEnPages
+        //         ? "login.html"
+        //         : "pages/login.html";
 
-            return false;
-        }
+        //     return false;
+        // }
 
         // RESTRICCIÓN DE INICIO DE SESIÓN PARA AGREGAR AL CARRITO
 

@@ -105,24 +105,24 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // CREACIÓN DE BOTONES DE INICIAR SESIÓN Y REGISTRARSE
 
-    else {
+    // else {
 
-        const enlaceLogin = document.createElement("a");
-        enlaceLogin.className = "header-boton";
-        enlaceLogin.textContent = "Iniciar sesión";
-        enlaceLogin.href = estaEnPages
-            ? "login.html"
-            : "pages/login.html";
+    //     const enlaceLogin = document.createElement("a");
+    //     enlaceLogin.className = "header-boton";
+    //     enlaceLogin.textContent = "Iniciar sesión";
+    //     enlaceLogin.href = estaEnPages
+    //         ? "login.html"
+    //         : "pages/login.html";
 
-        const enlaceRegistro = document.createElement("a");
-        enlaceRegistro.className = "header-boton";
-        enlaceRegistro.textContent = "Registrarse";
-        enlaceRegistro.href = estaEnPages
-            ? "registro.html"
-            : "pages/registro.html";
+    //     const enlaceRegistro = document.createElement("a");
+    //     enlaceRegistro.className = "header-boton";
+    //     enlaceRegistro.textContent = "Registrarse";
+    //     enlaceRegistro.href = estaEnPages
+    //         ? "registro.html"
+    //         : "pages/registro.html";
 
-        acciones.append(enlaceLogin, enlaceRegistro);
-    }
+    //     acciones.append(enlaceLogin, enlaceRegistro);
+    // }
 
     // CREACIÓN DE BOTONES DE INICIAR SESIÓN Y REGISTRARSE
 
